@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="sr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEGMENT NVV | Izrada modela za livnice — Kadina Luka</title>
+  <meta name="description" content="SEGMENT NVV (Miloš Šujdović PR) — precizna izrada modela za livnice. Glavna 110, 14240 Kadina Luka, Srbija." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crimson: { 600: '#C42021', 700: '#9F1819' },
+            graphite: { 950: '#111111', 900: '#1A1A1A', 800: '#262626', 700: '#343434' },
+            wood: { 300: '#E5CEAA', 400: '#D4B483', 500: '#B8935D' }
+          },
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #F7F6F3; color: #1A1A1A; }
+  </style>
+</head>
+<body class="antialiased selection:bg-crimson-600 selection:text-white">
+
+  <!-- Ugrađeni SNVV amblem -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+    <symbol id="snvv-emblem" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="94" fill="#F4F3EF" stroke="#C42021" stroke-width="4" />
+      <path d="M24 114 C18 56, 62 14, 120 12 C148 11, 170 22, 184 42 C160 30, 134 26, 108 32 C66 40, 42 74, 48 114 Z" fill="#C42021" />
+      <path d="M34 148 C56 178, 98 190, 138 178 C160 172, 176 158, 186 138 L164 136 C154 154, 136 164, 114 166 C86 169, 62 158, 48 138 Z" fill="#1A1A1A" />
+      <rect x="108" y="132" width="12" height="44" rx="2" transform="rotate(-12 114 154)" fill="#D4B483" />
+      <g transform="translate(102 106) rotate(-12)">
+        <text x="0" y="12" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-style="italic" font-size="44" letter-spacing="-2" fill="#C42021" stroke="#F4F3EF" stroke-width="3" paint-order="stroke fill">SNVV</text>
+      </g>
+    </symbol>
+  </svg>
+
+  <!-- Zaglavlje -->
+  <header class="sticky top-0 z-30 bg-graphite-950/95 backdrop-blur border-b border-crimson-600/70">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <a href="#vrh" class="flex items-center gap-3 min-w-0">
+        <svg class="w-11 h-11 shrink-0 rounded-full" aria-label="SNVV logo">
+          <use href="#snvv-emblem"></use>
+        </svg>
+        <div class="min-w-0">
+          <div class="font-black text-white text-base sm:text-lg tracking-wide truncate">SEGMENT <span class="text-wood-400">NVV</span></div>
+          <div class="text-xs text-stone-400 truncate">Izrada modela za livnice • Kadina Luka</div>
+        </div>
+      </a>
+
+      <nav class="hidden sm:flex items-center gap-6 text-sm font-semibold text-stone-300">
+        <a href="#o-nama" class="hover:text-wood-400 transition">O nama</a>
+        <a href="#galerija" class="hover:text-wood-400 transition">Galerija</a>
+        <a href="#kontakt" class="hover:text-wood-400 transition">Kontakt</a>
+        <button type="button" class="js-open-admin text-stone-400 hover:text-wood-400 transition">Admin</button>
+      </nav>
+
+      <a href="tel:+381640662470" class="js-primary-call bg-crimson-600 hover:bg-crimson-700 text-white px-4 py-2 rounded-lg text-xs sm:text-sm font-bold shrink-0 transition">
+        Pozovite
+      </a>
+    </div>
+  </header>
+
+  <main id="vrh">
+    <!-- Hero -->
+    <section class="bg-graphite-900 text-white border-b border-wood-400/20">
+      <div class="max-w-5xl mx-auto px-4 py-14 sm:py-20 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-8 text-center md:text-left">
+          <div class="inline-block text-xs font-bold uppercase tracking-widest text-wood-400 mb-3">Miloš Šujdović PR • Kadina Luka</div>
+          <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+            Izrada modela za <span class="text-wood-400">livnice</span>
+          </h1>
+          <p class="mt-4 text-stone-300 text-base sm:text-lg max-w-2xl">
+            Precizna, pouzdana i dugotrajna izrada livničkih modela po tehničkom crtežu — fokus na tačnost, rokove i direktan dogovor.
+          </p>
+          <div id="hero-phones" class="mt-7 flex flex-wrap items-center justify-center md:justify-start gap-3"></div>
+          <div class="mt-3 flex flex-wrap items-center justify-center md:justify-start gap-3">
+            <a href="mailto:misasujdovic84@gmail.com" class="px-5 py-3 rounded-xl bg-graphite-800 hover:bg-graphite-700 border border-wood-400/50 text-wood-300 font-bold text-sm transition">
+              Gmail: misasujdovic84@gmail.com
+            </a>
+          </div>
+        </div>
+        <div class="md:col-span-4 flex justify-center">
+          <svg class="w-44 h-44 sm:w-52 sm:h-52 drop-shadow-xl" aria-label="SNVV znak">
+            <use href="#snvv-emblem"></use>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- O nama -->
+    <section id="o-nama" class="max-w-5xl mx-auto px-4 py-14">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-crimson-600">O nama</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-graphite-900 mt-1">SEGMENT NVV</h2>
+        <p class="mt-3 text-stone-700 leading-relaxed">
+          Radionica <strong>Miloš Šujdović PR SEGMENT NVV</strong> na adresi <strong>Glavna 110, 14240 Kadina Luka, Srbija</strong> bavi se izradom modela za livnice. Svaki model izrađujemo sa naglaskom na tačnu geometriju, stabilnost i sigurnu primenu u proizvodnji.
+        </p>
+      </div>
+    </section>
+
+    <!-- Galerija radova -->
+    <section id="galerija" class="max-w-5xl mx-auto px-4 pb-14">
+      <div class="flex items-end justify-between gap-4 mb-5">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-crimson-600">Radionica</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-graphite-900 mt-1">Galerija radova</h2>
+        </div>
+        <div class="text-xs sm:text-sm font-bold text-stone-500">Slika: <span id="public-gallery-count" class="text-graphite-900">0</span></div>
+      </div>
+
+      <div id="public-gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+      <div id="public-gallery-empty" class="hidden bg-white rounded-2xl border border-dashed border-stone-300 p-8 text-center text-sm text-stone-500">
+        Trenutno nema dodatih slika u galeriji.
+      </div>
+    </section>
+
+    <!-- Kontakt (samo poziv i Gmail) -->
+    <section id="kontakt" class="max-w-5xl mx-auto px-4 pb-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm">
+          <div class="text-xs font-extrabold uppercase tracking-widest text-crimson-600 mb-3">Direktan poziv</div>
+          <div id="contact-phones" class="space-y-3"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-widest text-wood-500 mb-2">Gmail / Email</div>
+            <div class="text-lg font-black text-graphite-900 break-all">misasujdovic84@gmail.com</div>
+            <div class="text-sm text-stone-600 mt-2">Glavna 110, 14240 Kadina Luka, Srbija</div>
+          </div>
+          <div class="mt-5 flex flex-wrap gap-2.5">
+            <a href="mailto:misasujdovic84@gmail.com" class="px-4 py-2.5 rounded-xl bg-graphite-900 hover:bg-graphite-800 text-wood-400 font-bold text-sm transition">
+              Otvori Gmail
+            </a>
+            <button type="button" data-copy="misasujdovic84@gmail.com" data-label="Gmail adresa" class="btn-copy px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 border border-stone-300 text-graphite-900 font-bold text-sm transition">
+              Kopiraj adresu
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Futer -->
+  <footer class="bg-graphite-950 text-stone-400 border-t-2 border-crimson-600 py-7 px-4 text-xs">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <svg class="w-9 h-9 shrink-0 rounded-full" aria-label="SNVV logo">
+          <use href="#snvv-emblem"></use>
+        </svg>
+        <div>
+          <div class="font-bold text-white">Miloš Šujdović PR SEGMENT NVV</div>
+          <div>Glavna 110, 14240 Kadina Luka, Srbija</div>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <div id="footer-phones" class="flex flex-wrap items-center gap-3"></div>
+        <span>•</span>
+        <a href="mailto:misasujdovic84@gmail.com" class="hover:text-wood-400 transition">misasujdovic84@gmail.com</a>
+        <span>•</span>
+        <button type="button" class="js-open-admin hover:text-wood-400 font-semibold transition">Admin</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <button id="btn-lb-close" type="button" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white text-2xl font-bold" aria-label="Zatvori">×</button>
+    <button id="btn-lb-prev" type="button" class="absolute left-3 sm:left-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white text-2xl font-bold" aria-label="Prethodna">‹</button>
+    <button id="btn-lb-next" type="button" class="absolute right-3 sm:right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white text-2xl font-bold" aria-label="Sledeća">›</button>
+    <div class="max-w-4xl w-full text-center">
+      <img id="lb-img" src="" alt="" class="max-h-[78vh] mx-auto rounded-xl object-contain shadow-2xl" />
+      <div id="lb-caption" class="mt-3 text-sm font-semibold text-wood-300"></div>
+    </div>
+  </div>
+
+  <!-- Admin PIN modal -->
+  <div id="admin-pin-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-graphite-900 text-white border border-wood-400/50 rounded-2xl w-full max-w-sm p-6 shadow-2xl">
+      <h3 class="text-lg font-black text-center">Admin prijava</h3>
+      <form id="admin-pin-form" class="mt-4 space-y-3">
+        <input id="admin-pin-input" type="password" required autocomplete="off" placeholder="Šifra" class="w-full text-center tracking-widest rounded-xl bg-graphite-950 border border-graphite-700 px-4 py-2.5 text-white focus:outline-none focus:border-wood-400" />
+        <div id="admin-pin-error" class="hidden text-xs font-bold text-red-400 text-center">Pogrešna šifra.</div>
+        <div class="flex gap-2">
+          <button id="btn-cancel-pin" type="button" class="flex-1 py-2.5 rounded-xl bg-graphite-800 text-stone-300 font-bold text-sm">Otkaži</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-sm">Otključaj</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin panel modal -->
+  <div id="admin-panel-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-3 sm:p-5 overflow-y-auto" role="dialog" aria-modal="true">
+    <div class="bg-graphite-900 text-white border border-wood-400/50 rounded-2xl w-full max-w-3xl p-5 sm:p-6 shadow-2xl my-auto max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-graphite-700">
+        <h3 class="text-lg font-black">Admin panel — <span class="text-wood-400">SEGMENT NVV</span></h3>
+        <button id="btn-close-admin" type="button" class="w-9 h-9 rounded-lg bg-graphite-800 text-stone-200 text-xl font-bold" aria-label="Zatvori">×</button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-1.5 bg-graphite-950 p-1 rounded-xl mt-4 mb-5 text-xs font-bold">
+        <button type="button" data-tab="gallery" class="admin-tab-btn py-2 rounded-lg bg-crimson-600 text-white">Galerija slika</button>
+        <button type="button" data-tab="phones" class="admin-tab-btn py-2 rounded-lg text-stone-300 hover:text-wood-400">Brojevi telefona</button>
+        <button type="button" data-tab="password" class="admin-tab-btn py-2 rounded-lg text-stone-300 hover:text-wood-400">Promena šifre</button>
+      </div>
+
+      <!-- Tab 1: Galerija slika -->
+      <div id="tab-gallery" class="admin-tab-pane space-y-4">
+        <form id="admin-upload-form" class="bg-graphite-950 border border-graphite-700 rounded-xl p-4 space-y-3">
+          <input id="adm-files" type="file" accept="image/*" multiple required class="w-full text-xs text-stone-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-crimson-600 file:text-white file:font-bold cursor-pointer" />
+          <input id="adm-title" type="text" placeholder="Naslov / opis slika (opciono)" class="w-full rounded-xl bg-graphite-900 border border-graphite-700 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-wood-400" />
+          <div id="adm-upload-status" class="hidden text-xs text-wood-300 font-semibold"></div>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-sm">Dodaj slike</button>
+        </form>
+
+        <div class="flex items-center justify-between text-sm font-bold">
+          <span>Sačuvane slike: <span id="admin-gallery-count" class="text-wood-400">0</span></span>
+          <button id="btn-clear-all-trigger" type="button" class="px-3 py-1.5 rounded-lg bg-red-600/20 border border-red-500/40 text-red-300 text-xs font-bold">Obriši sve</button>
+        </div>
+
+        <div id="clear-all-confirm" class="hidden bg-red-950/60 border border-red-500/50 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="font-bold text-red-200">Obrisati sve slike iz galerije?</span>
+          <div class="flex gap-2">
+            <button id="btn-clear-all-cancel" type="button" class="px-3 py-1 rounded-lg bg-graphite-800 text-stone-200 font-bold">Otkaži</button>
+            <button id="btn-clear-all-confirm" type="button" class="px-3 py-1 rounded-lg bg-red-600 text-white font-bold">Da, obriši</button>
+          </div>
+        </div>
+
+        <div id="admin-gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+      </div>
+
+      <!-- Tab 2: Brojevi telefona -->
+      <div id="tab-phones" class="admin-tab-pane hidden space-y-4">
+        <form id="admin-phone-form" class="bg-graphite-950 border border-graphite-700 rounded-xl p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input id="adm-phone-label" type="text" placeholder="Opis (npr. Radionica)" class="rounded-xl bg-graphite-900 border border-graphite-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-wood-400" />
+          <input id="adm-phone-num" type="tel" required placeholder="Broj (npr. 064 066 2470)" class="rounded-xl bg-graphite-900 border border-graphite-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-wood-400" />
+          <button type="submit" class="rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-sm py-2.5">Dodaj broj</button>
+        </form>
+        <div id="admin-phones-list" class="space-y-2"></div>
+      </div>
+
+      <!-- Tab 3: Promena šifre -->
+      <div id="tab-password" class="admin-tab-pane hidden">
+        <form id="admin-password-form" class="bg-graphite-950 border border-graphite-700 rounded-xl p-4 space-y-3 max-w-md">
+          <input id="pin-current" type="password" required autocomplete="off" placeholder="Trenutna šifra" class="w-full rounded-xl bg-graphite-900 border border-graphite-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-wood-400" />
+          <input id="pin-new" type="password" required minlength="4" autocomplete="off" placeholder="Nova šifra (min. 4 znaka)" class="w-full rounded-xl bg-graphite-900 border border-graphite-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-wood-400" />
+          <input id="pin-confirm" type="password" required minlength="4" autocomplete="off" placeholder="Potvrdi novu šifru" class="w-full rounded-xl bg-graphite-900 border border-graphite-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-wood-400" />
+          <div id="pin-change-msg" class="hidden text-xs font-bold rounded-xl p-2.5 text-center"></div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-sm">Sačuvaj šifru</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] bg-graphite-950 text-wood-400 border border-wood-400/50 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-xl"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var PIN_KEY = 'segment_nvv_admin_pin';
+      var PHONES_KEY = 'segment_nvv_phones';
+      var DEFAULT_PHONES = [{ id: 'p1', label: 'Glavni broj', number: '064 066 2470' }];
+      var DB_NAME = 'segment_nvv_gallery_db';
+      var STORE = 'images';
+
+      var galleryItems = [];
+      var lbIndex = 0;
+
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function toast(msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(function () { el.classList.add('hidden'); }, 2200);
+      }
+
+      // PIN
+      function getPin() {
+        try { return localStorage.getItem(PIN_KEY) || '1234'; } catch (e) { return '1234'; }
+      }
+      function setPin(p) {
+        try { localStorage.setItem(PIN_KEY, p); } catch (e) {}
+      }
+
+      // Telefoni
+      function loadPhones() {
+        try {
+          var d = JSON.parse(localStorage.getItem(PHONES_KEY));
+          if (Array.isArray(d) && d.length) return d;
+        } catch (e) {}
+        return DEFAULT_PHONES.slice();
+      }
+      function savePhones(list) {
+        try { localStorage.setItem(PHONES_KEY, JSON.stringify(list)); } catch (e) {}
+      }
+      function toTelHref(raw) {
+        var digits = String(raw || '').replace(/\D/g, '');
+        if (!digits) return '#';
+        if (digits.indexOf('00') === 0) digits = digits.slice(2);
+        if (digits.indexOf('0') === 0) digits = '381' + digits.slice(1);
+        return 'tel:+' + digits;
+      }
+
+      function renderPhones() {
+        var phones = loadPhones();
+        var primary = document.querySelector('.js-primary-call');
+        if (primary) primary.href = toTelHref(phones[0].number);
+
+        document.getElementById('hero-phones').innerHTML = phones.map(function (p) {
+          return '<a href="' + toTelHref(p.number) + '" class="px-5 py-3 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-extrabold text-sm transition">' +
+            esc((p.label ? p.label + ': ' : 'Pozovite: ') + p.number) + '</a>';
+        }).join('');
+
+        document.getElementById('contact-phones').innerHTML = phones.map(function (p) {
+          return '<div class="pb-3 border-b border-stone-100 last:border-b-0 last:pb-0">' +
+            (p.label ? '<div class="text-xs font-bold text-crimson-600">' + esc(p.label) + '</div>' : '') +
+            '<div class="text-xl font-black text-graphite-900">' + esc(p.number) + '</div>' +
+            '<div class="mt-2 flex gap-2">' +
+              '<a href="' + toTelHref(p.number) + '" class="px-4 py-2 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-xs">Pozovi</a>' +
+              '<button type="button" data-copy="' + esc(p.number) + '" data-label="Broj" class="btn-copy px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 border border-stone-300 text-graphite-900 font-bold text-xs">Kopiraj</button>' +
+            '</div></div>';
+        }).join('');
+
+        document.getElementById('footer-phones').innerHTML = phones.map(function (p) {
+          return '<a href="' + toTelHref(p.number) + '" class="text-wood-400 hover:text-white font-bold">' + esc(p.number) + '</a>';
+        }).join('');
+
+        document.getElementById('admin-phones-list').innerHTML = phones.map(function (p) {
+          return '<div class="flex items-center justify-between gap-2 bg-graphite-950 border border-graphite-700 rounded-xl px-3.5 py-2.5">' +
+            '<div><div class="text-xs text-wood-400 font-bold">' + esc(p.label || 'Broj') + '</div><div class="text-sm font-bold">' + esc(p.number) + '</div></div>' +
+            '<button type="button" data-del-phone="' + esc(p.id) + '" class="px-3 py-1 rounded-lg bg-red-600/20 border border-red-500/40 text-red-300 text-xs font-bold">Obriši</button>' +
+          '</div>';
+        }).join('');
+      }
+
+      // Kopiranje
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('.btn-copy');
+        if (!btn) return;
+        var val = btn.getAttribute('data-copy') || '';
+        var ta = document.createElement('textarea');
+        ta.value = val;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); toast((btn.getAttribute('data-label') || 'Tekst') + ' kopiran.'); } catch (err) {}
+        document.body.removeChild(ta);
+      });
+
+      // IndexedDB galerija
+      function openDB() {
+        return new Promise(function (resolve, reject) {
+          var req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = function (e) {
+            var db = e.target.result;
+            if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE, { keyPath: 'id' });
+          };
+          req.onsuccess = function () { resolve(req.result); };
+          req.onerror = function () { reject(req.error); };
+        });
+      }
+
+      function dbGetAll() {
+        return openDB().then(function (db) {
+          return new Promise(function (resolve, reject) {
+            var tx = db.transaction(STORE, 'readonly');
+            var req = tx.objectStore(STORE).getAll();
+            req.onsuccess = function () { resolve(req.result || []); };
+            req.onerror = function () { reject(req.error); };
+          });
+        });
+      }
+
+      function dbPutMany(items) {
+        return openDB().then(function (db) {
+          return new Promise(function (resolve, reject) {
+            var tx = db.transaction(STORE, 'readwrite');
+            var store = tx.objectStore(STORE);
+            items.forEach(function (it) { store.put(it); });
+            tx.oncomplete = function () { resolve(); };
+            tx.onerror = function () { reject(tx.error); };
+          });
+        });
+      }
+
+      function dbDelete(id) {
+        return openDB().then(function (db) {
+          return new Promise(function (resolve, reject) {
+            var tx = db.transaction(STORE, 'readwrite');
+            tx.objectStore(STORE).delete(id);
+            tx.oncomplete = function () { resolve(); };
+            tx.onerror = function () { reject(tx.error); };
+          });
+        });
+      }
+
+      function dbClear() {
+        return openDB().then(function (db) {
+          return new Promise(function (resolve, reject) {
+            var tx = db.transaction(STORE, 'readwrite');
+            tx.objectStore(STORE).clear();
+            tx.oncomplete = function () { resolve(); };
+            tx.onerror = function () { reject(tx.error); };
+          });
+        });
+      }
+
+      function compressImage(file) {
+        return new Promise(function (resolve, reject) {
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            var img = new Image();
+            img.onload = function () {
+              var maxW = 1600, w = img.width, h = img.height;
+              if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+              var canvas = document.createElement('canvas');
+              canvas.width = w; canvas.height = h;
+              canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+              canvas.toBlob(function (blob) {
+                resolve(blob || file);
+              }, 'image/jpeg', 0.82);
+            };
+            img.onerror = reject;
+            img.src = ev.target.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      var objectUrls = [];
+      function revokeUrls() {
+        objectUrls.forEach(function (u) { URL.revokeObjectURL(u); });
+        objectUrls = [];
+      }
+
+      function renderGallery() {
+        revokeUrls();
+        var grid = document.getElementById('public-gallery-grid');
+        var empty = document.getElementById('public-gallery-empty');
+        var adminGrid = document.getElementById('admin-gallery-grid');
+        document.getElementById('public-gallery-count').textContent = String(galleryItems.length);
+        document.getElementById('admin-gallery-count').textContent = String(galleryItems.length);
+
+        if (!galleryItems.length) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+          adminGrid.innerHTML = '';
+          return;
+        }
+        empty.classList.add('hidden');
+
+        var entries = galleryItems.map(function (item, idx) {
+          var url = URL.createObjectURL(item.blob);
+          objectUrls.push(url);
+          return { item: item, url: url, idx: idx };
+        });
+
+        grid.innerHTML = entries.map(function (e) {
+          return '<button type="button" data-lb="' + e.idx + '" class="group relative aspect-square rounded-xl overflow-hidden bg-stone-200 border border-stone-200 shadow-sm">' +
+            '<img src="' + e.url + '" alt="' + esc(e.item.title || 'Radionica') + '" class="w-full h-full object-cover group-hover:scale-105 transition" />' +
+          '</button>';
+        }).join('');
+
+        adminGrid.innerHTML = entries.map(function (e) {
+          return '<div class="relative aspect-square rounded-xl overflow-hidden bg-graphite-950 border border-graphite-700">' +
+            '<img src="' + e.url + '" alt="" class="w-full h-full object-cover" />' +
+            '<button type="button" data-del-img="' + esc(e.item.id) + '" class="absolute top-1.5 right-1.5 px-2 py-1 rounded-md bg-red-600 text-white text-[11px] font-bold">Obriši</button>' +
+          '</div>';
+        }).join('');
+      }
+
+      function refreshGallery() {
+        return dbGetAll().then(function (rows) {
+          rows.sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+          galleryItems = rows;
+          renderGallery();
+        }).catch(function () {});
+      }
+
+      // Lightbox
+      var lbModal = document.getElementById('lightbox-modal');
+      function openLb(idx) {
+        if (!galleryItems.length) return;
+        lbIndex = (idx + galleryItems.length) % galleryItems.length;
+        var item = galleryItems[lbIndex];
+        var url = URL.createObjectURL(item.blob);
+        objectUrls.push(url);
+        document.getElementById('lb-img').src = url;
+        document.getElementById('lb-caption').textContent = item.title || '';
+        lbModal.classList.remove('hidden');
+      }
+      document.getElementById('public-gallery-grid').addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-lb]');
+        if (b) openLb(Number(b.getAttribute('data-lb')));
+      });
+      document.getElementById('btn-lb-close').addEventListener('click', function () { lbModal.classList.add('hidden'); });
+      document.getElementById('btn-lb-prev').addEventListener('click', function () { openLb(lbIndex - 1); });
+      document.getElementById('btn-lb-next').addEventListener('click', function () { openLb(lbIndex + 1); });
+      document.addEventListener('keydown', function (e) {
+        if (lbModal.classList.contains('hidden')) return;
+        if (e.key === 'Escape') lbModal.classList.add('hidden');
+        if (e.key === 'ArrowLeft') openLb(lbIndex - 1);
+        if (e.key === 'ArrowRight') openLb(lbIndex + 1);
+      });
+
+      // Admin PIN & Panel
+      var pinModal = document.getElementById('admin-pin-modal');
+      var panelModal = document.getElementById('admin-panel-modal');
+      var clearConfirm = document.getElementById('clear-all-confirm');
+
+      document.querySelectorAll('.js-open-admin').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.getElementById('admin-pin-input').value = '';
+          document.getElementById('admin-pin-error').classList.add('hidden');
+          pinModal.classList.remove('hidden');
+          setTimeout(function () { document.getElementById('admin-pin-input').focus(); }, 50);
+        });
+      });
+      document.getElementById('btn-cancel-pin').addEventListener('click', function () { pinModal.classList.add('hidden'); });
+      document.getElementById('admin-pin-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (document.getElementById('admin-pin-input').value.trim() === getPin()) {
+          pinModal.classList.add('hidden');
+          clearConfirm.classList.add('hidden');
+          renderPhones();
+          refreshGallery();
+          panelModal.classList.remove('hidden');
+        } else {
+          document.getElementById('admin-pin-error').classList.remove('hidden');
+        }
+      });
+      document.getElementById('btn-close-admin').addEventListener('click', function () { panelModal.classList.add('hidden'); });
+
+      document.querySelectorAll('.admin-tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var tab = btn.getAttribute('data-tab');
+          document.querySelectorAll('.admin-tab-pane').forEach(function (p) { p.classList.add('hidden'); });
+          document.querySelectorAll('.admin-tab-btn').forEach(function (b) {
+            var active = b === btn;
+            b.className = 'admin-tab-btn py-2 rounded-lg ' + (active ? 'bg-crimson-600 text-white' : 'text-stone-300 hover:text-wood-400');
+          });
+          document.getElementById('tab-' + tab).classList.remove('hidden');
+        });
+      });
+
+      // Upload slika
+      document.getElementById('admin-upload-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var files = Array.from(document.getElementById('adm-files').files || []);
+        if (!files.length) return;
+        var title = document.getElementById('adm-title').value.trim();
+        var status = document.getElementById('adm-upload-status');
+        status.classList.remove('hidden');
+        status.textContent = 'Obrada ' + files.length + ' slika...';
+
+        Promise.all(files.map(function (f, i) {
+          return compressImage(f).then(function (blob) {
+            return { id: 'img_' + Date.now() + '_' + i + '_' + Math.random().toString(36).slice(2, 6), blob: blob, title: title, createdAt: Date.now() + i };
+          });
+        })).then(dbPutMany).then(function () {
+          status.textContent = 'Sačuvano.';
+          document.getElementById('admin-upload-form').reset();
+          refreshGallery();
+          toast('Slike su dodate.');
+        });
+      });
+
+      document.getElementById('admin-gallery-grid').addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-del-img]');
+        if (!btn) return;
+        dbDelete(btn.getAttribute('data-del-img')).then(refreshGallery);
+      });
+
+      document.getElementById('btn-clear-all-trigger').addEventListener('click', function () { clearConfirm.classList.remove('hidden'); });
+      document.getElementById('btn-clear-all-cancel').addEventListener('click', function () { clearConfirm.classList.add('hidden'); });
+      document.getElementById('btn-clear-all-confirm').addEventListener('click', function () {
+        dbClear().then(function () {
+          clearConfirm.classList.add('hidden');
+          refreshGallery();
+          toast('Galerija je obrisana.');
+        });
+      });
+
+      // Brojevi telefona
+      document.getElementById('admin-phone-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var label = document.getElementById('adm-phone-label').value.trim();
+        var number = document.getElementById('adm-phone-num').value.trim();
+        if (!number) return;
+        var list = loadPhones();
+        list.push({ id: 'p_' + Date.now(), label: label, number: number });
+        savePhones(list);
+        renderPhones();
+        this.reset();
+        toast('Broj je dodat.');
+      });
+
+      document.getElementById('admin-phones-list').addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-del-phone]');
+        if (!btn) return;
+        var list = loadPhones();
+        if (list.length <= 1) { toast('Mora ostati bar jedan broj.'); return; }
+        savePhones(list.filter(function (p) { return p.id !== btn.getAttribute('data-del-phone'); }));
+        renderPhones();
+      });
+
+      // Promena šifre
+      document.getElementById('admin-password-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var cur = document.getElementById('pin-current').value.trim();
+        var next = document.getElementById('pin-new').value.trim();
+        var conf = document.getElementById('pin-confirm').value.trim();
+        var msg = document.getElementById('pin-change-msg');
+        msg.classList.remove('hidden');
+
+        if (cur !== getPin()) {
+          msg.textContent = 'Trenutna šifra nije tačna.';
+          msg.className = 'text-xs font-bold rounded-xl p-2.5 text-center bg-red-500/15 text-red-300';
+          return;
+        }
+        if (next.length < 4 || next !== conf) {
+          msg.textContent = 'Nova šifra mora imati min. 4 znaka i da se poklapa.';
+          msg.className = 'text-xs font-bold rounded-xl p-2.5 text-center bg-red-500/15 text-red-300';
+          return;
+        }
+        setPin(next);
+        this.reset();
+        msg.textContent = 'Šifra je promenjena.';
+        msg.className = 'text-xs font-bold rounded-xl p-2.5 text-center bg-emerald-500/15 text-emerald-300';
+      });
+
+      renderPhones();
+      refreshGallery();
+    })();
+  </script>
+</body>
+</html>
